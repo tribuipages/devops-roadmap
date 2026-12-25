@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lộ trình học DevOps</title>
+<meta name="claude:search" content="Lộ trình học DevOps bằng tiếng Việt dựa trên roadmap.sh, gồm 13 chặng từ lập trình đến thiết kế cloud. Người đọc đánh dấu mục đã học và theo dõi tiến độ.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mute:#526079;--line:#2457d6;--done:#0f8a5f;--edge:#d5ddec;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1628;--card:#18233b;--ink:#e8eefb;--mute:#a3b1cc;--line:#7ea2ff;--done:#4fd1a1;--edge:#2b3958}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1628;--card:#18233b;--ink:#e8eefb;--mute:#a3b1cc;--line:#7ea2ff;--done:#4fd1a1;--edge:#2b3958}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:2rem 1rem 4rem}
+h1{font-size:2.2rem;line-height:1.2;margin:0 0 .5rem;font-weight:800}
+p{margin:.3rem 0;color:var(--mute)}
+a{color:var(--line)}
+.bar{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);padding:.75rem 0;z-index:2}
+progress{width:100%;height:.6rem;accent-color:var(--done)}
+ol{list-style:none;margin:1rem 0;padding:0;counter-reset:s}
+li.s{counter-increment:s;position:relative;padding:0 0 1rem 3.2rem}
+li.s::before{content:counter(s);position:absolute;left:0;top:.5rem;width:2.2rem;height:2.2rem;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800}
+li.s::after{content:"";position:absolute;left:1.05rem;top:2.7rem;bottom:-.5rem;width:3px;background:var(--line)}
+li.s:last-child::after{display:none}
+li.s.full::before{background:var(--done);border-color:var(--done);color:var(--bg)}
+details{background:var(--card);border:1px solid var(--edge);border-radius:.6rem;padding:.7rem 1rem}
+summary{cursor:pointer;font-weight:600}
+summary span{float:right;color:var(--mute);font-weight:400}
+label{display:flex;gap:.6rem;align-items:baseline;padding:.25rem 0}
+input{accent-color:var(--done)}
+.goal{border-top:1px solid var(--edge);margin-top:.5rem;padding-top:.5rem}
+button{font:inherit;background:none;color:var(--line);border:1px solid var(--line);border-radius:.4rem;padding:.3rem .8rem;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Lộ trình học DevOps</h1>
+<p>13 chặng, học theo thứ tự từ trên xuống. Mỗi chặng chỉ cần chọn một công cụ chính và hoàn thành bài thực hành trước khi đi tiếp.</p>
+<p>Biên soạn theo <a href="https://roadmap.sh/devops" target="_blank" rel="noopener">roadmap.sh/devops</a>.</p>
+<div class="bar"><progress id="p" value="0" max="1" aria-label="Tiến độ"></progress><div id="t" aria-live="polite"></div></div>
+<ol id="r"></ol>
+<button id="x">Xóa tiến độ</button>
+</main>
+<script>
+const D=[
+["Lập trình",["Python hoặc Go (chọn một)","Biến, hàm, xử lý lỗi, đọc ghi file","Gọi REST API, xử lý JSON và YAML"],"Viết script kiểm tra trạng thái vài trang web và ghi log."],
+["Hệ điều hành",["Linux: Ubuntu hoặc Debian (biết thêm RHEL)","Tiến trình, bộ nhớ, ổ đĩa","Người dùng, quyền, systemd, gói phần mềm"],"Cài Linux trên máy ảo và chạy script của bạn như một service."],
+["Terminal",["Bash scripting (biết thêm PowerShell)","grep, awk, sed, find, pipe","Vim hoặc Nano","top, ss, curl, journalctl"],"Viết script sao lưu thư mục, chạy định kỳ bằng cron."],
+["Git",["commit, branch, merge, rebase","Xử lý xung đột","GitHub hoặc GitLab, pull request"],"Đưa các script lên GitHub và làm việc qua pull request."],
+["Mạng",["Mô hình OSI, TCP/IP, cổng, subnet","DNS, HTTP, HTTPS, TLS, SSH","Firewall, forward và reverse proxy","Load balancer, cache, Nginx"],"Dựng Nginx làm reverse proxy có HTTPS cho một ứng dụng nhỏ."],
+["Cloud",["AWS (hoặc Azure, Google Cloud)","Máy ảo, lưu trữ, VPC","IAM và phân quyền tối thiểu","Cảnh báo chi phí, serverless cơ bản"],"Triển khai ứng dụng lên một máy ảo trên cloud. Bật cảnh báo chi phí trước."],
+["Container",["Docker: image, container, volume, network","Viết Dockerfile gọn và an toàn","Docker Compose, container registry"],"Đóng gói ứng dụng cùng cơ sở dữ liệu bằng Compose."],
+["CI/CD",["GitHub Actions hoặc GitLab CI (biết thêm Jenkins)","Build, test, deploy tự động","Quản lý secret, artifact","Chiến lược rollback, blue-green, canary"],"Mỗi lần push sẽ tự test, build image và triển khai."],
+["Quản lý cấu hình và hạ tầng",["Terraform: provider, state, module","Ansible: inventory, playbook, role","HashiCorp Vault hoặc dịch vụ secret của cloud"],"Tạo máy chủ bằng Terraform, cấu hình bằng Ansible, xóa rồi dựng lại."],
+["Giám sát và log",["Prometheus và Grafana","Loki hoặc Elastic Stack","OpenTelemetry, tracing","Cảnh báo, SLI và SLO"],"Làm dashboard và cảnh báo khi ứng dụng ngừng chạy."],
+["Kubernetes",["Pod, Deployment, Service, Ingress","ConfigMap, Secret, volume","Giới hạn tài nguyên, health check, RBAC","Helm"],"Chạy ứng dụng trên kind hoặc minikube, đóng gói bằng Helm."],
+["GitOps",["Git là nguồn mô tả trạng thái mong muốn","Argo CD hoặc Flux CD","Tách kho mã nguồn và kho cấu hình"],"Dùng Argo CD để đồng bộ cluster từ Git."],
+["Thiết kế cloud",["Tính sẵn sàng cao, nhiều vùng","Co giãn tự động, hàng đợi, caching","Retry, circuit breaker","Sao lưu, khôi phục thảm họa, tối ưu chi phí"],"Vẽ kiến trúc cho ứng dụng của bạn và thử khôi phục từ bản sao lưu."]];
+const K="devops-vi";let done={};
+try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const r=document.getElementById("r");
+D.forEach(([name,items,goal],i)=>{
+const li=document.createElement("li");li.className="s";
+li.innerHTML=`<details ${i?"":"open"}><summary>${name} <span></span></summary>${items.map((t,j)=>`<label><input type="checkbox" data-k="${i}-${j}">${t}</label>`).join("")}<p class="goal"><b>Thực hành:</b> ${goal}</p></details>`;
+r.appendChild(li)});
+const boxes=[...document.querySelectorAll("input")];
+function draw(){
+let n=0;
+boxes.forEach(b=>{b.checked=!!done[b.dataset.k];n+=b.checked});
+document.querySelectorAll("li.s").forEach(li=>{const a=li.querySelectorAll("input"),c=li.querySelectorAll("input:checked").length;li.querySelector("summary span").textContent=c+"/"+a.length;li.classList.toggle("full",c===a.length)});
+p.value=n/boxes.length;t.textContent=`Đã học ${n}/${boxes.length} mục`}
+function save(){try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}draw()}
+r.addEventListener("change",e=>{done[e.target.dataset.k]=e.target.checked;save()});
+let armed=false;
+x.onclick=()=>{if(!armed){armed=true;x.textContent="Bấm lần nữa để xóa";return}armed=false;x.textContent="Xóa tiến độ";done={};save()};
+draw();
+</script>
+</body>
+</html>
